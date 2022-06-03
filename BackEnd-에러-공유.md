@@ -55,6 +55,6 @@ sudo를 통해 Kibana관련 파일 설치시, 주인이 root로 지정되는데 
 예를 들어서 String을 반환하는 getMessage()함수가 존재한다면 String message = signalMessageMono.map(SignalMessage::getMessage)와 같은 방식으로 내부 String을 가져올수 있다. <br/><br/>
 두가지 방법중 서버가 지향하는 논블록킹, 비동기 방식을 지원하면서, 예외사항을 두지 않고(spring boot starter web 의존성을 추가할시 다른 부분에서 어떤 sideeffect가 발생할지 예측이 안되므로), 서버에 부하가 되지 않는 2번째 방법을 선택하여 해결하였다. 
 
-14. port 문제
-외부와 통신할경우, 소프트웨어 port를 열어놔야 외부와의 소통이 가능하다.
+14. port 문제<br/>
+외부와 통신할경우, 소프트웨어 port를 열어놔야 외부와의 소통이 가능하다.<br/>
 SMTP의 경우 기본적으로, smtp.gmail.com의 경우 587 port를 기본으로 한다.
