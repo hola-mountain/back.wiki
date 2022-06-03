@@ -51,6 +51,6 @@ sudo를 통해 Kibana관련 파일 설치시, 주인이 root로 지정되는데 
 이러한 thread를 .block() 메소드로 blocking을 시도할시 블록킹을 하면 안되는 thread이므로 위와 같은 에러가 발생한다.<br/>
 - 해결방법 : 두가지 방법이 존재한다. blocking이 가능한 thread를 생성하여 block을 하는 방법과 block을 쓰지 않고 내장객체에 접근하는 방법이다.<br/>
 1) Spring boot starter web의존성을 추가한다. 의존성을 추가한 후 .block()메소드를 사용하면 기존 thread reactor-http-nio-5가 아닌 block방식을 지원하는 nio-8081-exec-2이라는 thread가 실행되서 동작한다.
-2) block을 쓰지 않고 다른 방식으로 내장객체에 접근하는 방법이다. 모노라는 데이터 흐름은 .map()을 통해 구독흐름으로 연결할수 있고 이 .map()안에 더블 세미콜론을 이용한 function interface를 연결할수 있다. <br/><br/>
+2) block을 쓰지 않고 다른 방식으로 내장객체에 접근하는 방법이다. 모노라는 데이터 흐름은 .map()을 통해 구독흐름으로 연결할수 있고 이 .map()안에 더블 세미콜론을 이용한 method reference를 연결할수 있다. <br/><br/>
 예를 들어서 String을 반환하는 getMessage()함수가 존재한다면 String message = signalMessageMono.map(SignalMessage::getMessage)와 같은 방식으로 내부 String을 가져올수 있다. <br/><br/>
 두가지 방법중 서버가 지향하는 논블록킹, 비동기 방식을 지원하면서, 예외사항을 두지 않고(spring boot starter web 의존성을 추가할시 다른 부분에서 어떤 sideeffect가 발생할지 예측이 안되므로), 서버에 부하가 되지 않는 2번째 방법을 선택하여 해결하였다. 
